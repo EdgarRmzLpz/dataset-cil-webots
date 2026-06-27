@@ -19,7 +19,7 @@ os.makedirs(IMG_DIR, exist_ok=True)
 
 # --- CONSTANTES FÍSICAS Y DE CAPTURA ---
 MAX_STEERING = 0.6
-STEERING_STEP = 0.04
+STEERING_STEP = 0.01
 MAX_SPEED_KMH = 15.0
 SPEED_STEP = 1.0
 CAPTURE_INTERVAL_MS = 120
@@ -82,10 +82,10 @@ def main():
             # Procesar múltiples teclas presionadas
             while key != -1:
                 # Control de dirección
-                if key == Keyboard.RIGHT:
+                if key == Keyboard.LEFT: #RIGHT:
                     steering = max(steering - STEERING_STEP, -MAX_STEERING)
                     steer_active = True
-                elif key == Keyboard.LEFT:
+                elif key == Keyboard.RIGHT:  #LEFT:
                     steering = min(steering + STEERING_STEP, MAX_STEERING)
                     steer_active = True
                 
